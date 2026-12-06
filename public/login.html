@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Restock</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="container">
+    <div class="card">
+      <div class="tabs">
+        <button type="button" class="tab active" id="tab-login">Login</button>
+        <button type="button" class="tab" id="tab-register">Register</button>
+      </div>
+
+      <div id="message" class="notice" role="status" hidden></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password">
+        </div>
+        <label class="show-pass"><input type="checkbox" class="show-toggle"> Show password</label>
+        <button type="submit" class="btn">Log in</button>
+      </form>
+
+      <form id="register-form" novalidate hidden>
+        <div class="field">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="reg-password">Password (at least 8 characters)</label>
+          <input type="password" id="reg-password" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="reg-confirm">Confirm password</label>
+          <input type="password" id="reg-confirm" autocomplete="new-password">
+        </div>
+        <label class="show-pass"><input type="checkbox" class="show-toggle"> Show passwords</label>
+        <button type="submit" class="btn">Create account</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

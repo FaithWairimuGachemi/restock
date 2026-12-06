@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restock</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Restock helps small shop owners track stock and get low stock alerts.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main>
+    <!-- not logged in -->
+    <section class="hero" id="hero-guest">
+      <h1>Keep track of your shop's stock</h1>
+      <p>Add your products, record what you sold at the end of the day, and Restock warns you when something is running low.</p>
+      <div class="actions">
+        <a class="btn" href="login.html#register">Create an account</a>
+        <a class="btn btn-outline" href="login.html">Log in</a>
+      </div>
+    </section>
+
+    <!-- logged in -->
+    <section class="hero" id="hero-user" hidden>
+      <h1 id="welcome">Welcome back!</h1>
+      <p id="alert-summary">Checking your stock...</p>
+      <div class="actions">
+        <a class="btn" href="dashboard.html">Go to dashboard</a>
+        <a class="btn btn-outline" href="dashboard.html#alerts" id="view-alerts" hidden>View alerts</a>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="features">
+        <div class="feature">
+          <h3>Track your stock</h3>
+          <p>Add your products and quantities, then update them at the end of each day instead of writing in a notebook.</p>
+        </div>
+        <div class="feature">
+          <h3>Low stock alerts</h3>
+          <p>Set a low stock level for each item. When the quantity goes below it, you get an alert.</p>
+        </div>
+        <div class="feature">
+          <h3>Search</h3>
+          <p>Find a product by name as your list grows.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Restock, 2026</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

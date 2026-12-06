@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales report | Restock</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="container">
+    <div class="report-head">
+      <div>
+        <h1>Sales report</h1>
+        <p class="muted" id="summary">Loading...</p>
+      </div>
+      <div class="field period-field">
+        <label for="period">Period</label>
+        <select id="period">
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="state" class="state" role="status" hidden></div>
+
+    <div class="table-wrap" id="table-wrap" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Product</th>
+            <th>Units sold</th>
+            <th>Days with sales</th>
+            <th>In stock now</th>
+            <th>Stock lasts (estimate)</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <section class="alerts-box" id="unsold-box" hidden>
+      <h2 id="unsold-title">No sales in this period</h2>
+      <p class="muted">These products did not sell. You may not need to restock them soon.</p>
+      <div id="unsold-list" class="chips"></div>
+    </section>
+
+    <p class="muted note" id="note" hidden>
+      The estimate divides the stock you have now by the average units sold per day in this period.
+      It is a guide, not a promise.
+    </p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
