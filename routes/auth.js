@@ -13,6 +13,9 @@ router.post('/register', async (req, res) => {
     return res.status(400).json({ error: 'Enter a valid email address.' });
   if (password.length < 8)
     return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+  // bcrypt only uses the first 72 characters
+  if (password.length > 72)
+    return res.status(400).json({ error: 'Password must be 72 characters or fewer.' });
 
   try {
     const hash = await bcrypt.hash(password, 10);
@@ -37,7 +40,7 @@ router.post('/login', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email.trim().toLowerCase()]);
     const user = rows[0];
-    // Same message for both cases so attackers can't tell which emails exist
+    // same message for both cases so nobody can tell which emails exist
     if (!user || !(await bcrypt.compare(password, user.password_hash)))
       return res.status(401).json({ error: 'Invalid email or password.' });
 

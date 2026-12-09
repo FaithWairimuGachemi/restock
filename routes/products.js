@@ -7,6 +7,16 @@ router.use(auth);
 
 const isInt = (v) => Number.isInteger(v) && v >= 0;
 
+// A product name must be unique for one owner, ignoring capital letters.
+// Some databases (TiDB for one) compare text case sensitively, so we check here as well.
+async function nameTaken(conn, userId, name, exceptId = 0) {
+  const [rows] = await conn.query(
+    'SELECT id FROM products WHERE user_id = ? AND LOWER(name) = LOWER(?) AND id <> ? LIMIT 1',
+    [userId, name, exceptId]
+  );
+  return rows.length > 0;
+}
+
 // Alert rule: add an alert when quantity is below low_stock_level,
 // and close it when the product is restocked.
 async function syncAlert(conn, productId) {
@@ -32,8 +42,8 @@ router.get('/', async (req, res) => {
     `SELECT id, name, quantity, low_stock_level,
             IF(quantity < low_stock_level, 'low', 'ok') AS status
      FROM products
-     WHERE user_id = ? AND name LIKE ?
-     ORDER BY name`,
+     WHERE user_id = ? AND LOWER(name) LIKE LOWER(?)
+     ORDER BY LOWER(name), name`,
     [req.user.id, `%${search}%`]
   );
   res.json(rows);
@@ -50,6 +60,10 @@ router.post('/', async (req, res) => {
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
+    if (await nameTaken(conn, req.user.id, name.trim())) {
+      await conn.rollback();
+      return res.status(409).json({ error: 'You already have a product with that name.' });
+    }
     const [r] = await conn.query(
       'INSERT INTO products (user_id, name, quantity, low_stock_level) VALUES (?, ?, ?, ?)',
       [req.user.id, name.trim(), quantity, level]
@@ -79,6 +93,10 @@ router.put('/:id', async (req, res) => {
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
+    if (await nameTaken(conn, req.user.id, name.trim(), Number(req.params.id) || 0)) {
+      await conn.rollback();
+      return res.status(409).json({ error: 'You already have a product with that name.' });
+    }
     const [r] = await conn.query(
       'UPDATE products SET name = ?, quantity = ?, low_stock_level = ? WHERE id = ? AND user_id = ?',
       [name.trim(), quantity, level, req.params.id, req.user.id]

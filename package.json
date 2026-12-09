@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "setup-db": "node scripts/setup-db.js"
   },
   "license": "ISC",
   "dependencies": {
@@ -21,5 +22,6 @@
   },
   "engines": {
     "node": ">=18"
-  }
+  },
+  "type": "commonjs"
 }

@@ -22,7 +22,7 @@ router.get('/sales', async (req, res) => {
             ON s.product_id = p.id AND s.update_date > DATE_SUB(CURDATE(), INTERVAL ? DAY)
      WHERE p.user_id = ?
      GROUP BY p.id, p.name, p.quantity
-     ORDER BY units_sold DESC, p.name`,
+     ORDER BY units_sold DESC, LOWER(p.name), p.name`,
     [days, req.user.id]
   );
 

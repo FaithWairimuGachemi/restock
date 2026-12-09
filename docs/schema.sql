@@ -1,6 +1,6 @@
 -- Restock database schema (MySQL 8)
-CREATE DATABASE IF NOT EXISTS restock;
-USE restock;
+CREATE DATABASE IF NOT EXISTS sys;
+USE sys;
 
 CREATE TABLE users (
   id            INT AUTO_INCREMENT PRIMARY KEY,
