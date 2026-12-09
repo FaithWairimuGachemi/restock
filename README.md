@@ -12,6 +12,7 @@ We built it to replace paper stock records and to help owners avoid running out 
 - Low stock alert for each product (the default level is 20)
 - Search products by name
 - Keeps a history of daily sales
+- Sales report: units sold per product over the last 7, 30 or 90 days, and how long the stock will last
 
 ## Tools used
 
@@ -27,9 +28,12 @@ We built it to replace paper stock records and to help owners avoid running out 
       server.js          starts the server
       config/db.js       database connection
       middleware/auth.js checks the login token
-      routes/            auth, profile, products, alerts
+      middleware/rateLimit.js limits repeated login and register attempts
+      routes/            auth, profile, products, alerts, reports
       public/            the web pages (HTML, CSS, JS)
       docs/              schema.sql and wireframes.md
+      scripts/setup-db.js creates the tables
+      tests/             automated API tests
       .env.example       example settings file
       package.json
 
@@ -37,30 +41,35 @@ We built it to replace paper stock records and to help owners avoid running out 
 
 1. Install Node.js (version 18 or newer) and MySQL or MariaDB.
 2. In the project folder run `npm install`.
-3. Create the tables: `mysql -u root -p < docs/schema.sql`
-4. Create a database user for the project:
+3. Create the database and a user for the project (in the `mysql` or `mariadb` client):
 
+       CREATE DATABASE restock;
        CREATE USER 'restock_user'@'localhost' IDENTIFIED BY 'your_password';
        GRANT ALL PRIVILEGES ON restock.* TO 'restock_user'@'localhost';
        FLUSH PRIVILEGES;
 
-5. Copy `.env.example` to `.env` and fill in your values.
+4. Copy `.env.example` to `.env` and fill in your values.
+5. Create the tables: `npm run setup-db` (or `mysql -u root -p < docs/schema.sql`).
 6. Run `npm run dev`.
 7. Open http://localhost:3000/api/health. It should show `{"status":"ok"}`.
+8. Run the tests with `npm test`. They use the database in `.env` and delete their test accounts when they finish.
 
 ## Settings in .env
 
 - PORT: the port for the server, 3000 by default
 - DB_HOST: usually localhost
+- DB_PORT: 3306 by default (TiDB Cloud uses 4000)
 - DB_USER and DB_PASSWORD: the database user you created
 - DB_NAME: restock
-- JWT_SECRET: a long random string used to sign login tokens
+- DB_SSL: true for hosted databases that need an encrypted connection
+- JWT_SECRET: a long random string (at least 32 characters) used to sign login tokens
+- NODE_ENV: production on the hosting service
 
 Do not upload the .env file to GitHub.
 
 ## API
 
-Every route except register, login and health needs the header `Authorization: Bearer <token>`.
+Every route except register, login, health and healthz needs the header `Authorization: Bearer <token>`.
 
     POST   /api/register                    create an account
     POST   /api/login                       log in, returns a token
@@ -73,7 +82,9 @@ Every route except register, login and health needs the header `Authorization: B
     POST   /api/products/:id/update-stock   subtract the quantity sold
     GET    /api/alerts                      list current alerts
     PUT    /api/alerts/:id/read             mark an alert as read
+    GET    /api/reports/sales?days=7        units sold per product (days: 7, 30 or 90)
     GET    /api/health                      check the server and database
+    GET    /healthz                         check the server only (for the hosting service)
 
 ## How the alerts work
 
@@ -85,5 +96,4 @@ There are four tables: users, products, stock_updates and alerts. The full defin
 
 ## Progress
 
-Done: planning, database design, backend, landing page.
-Still to do: login and register pages, profile page, dashboard, testing, deployment.
+Done: planning, database design, backend, landing page, login and register pages, profile page, dashboard, sales report, automated tests, deployment.
