@@ -51,14 +51,24 @@ const sell = (token, id, n) => call('POST', `/api/products/${id}/update-stock`, 
 const alertsOf = async (token) => (await call('GET', '/api/alerts', { token })).data;
 
 before(async () => {
-  await db.query('DELETE FROM users WHERE email LIKE ?', [TEST_EMAIL]);
+  try {
+    await db.query('DELETE FROM users WHERE email LIKE ?', [TEST_EMAIL]);
+  } catch (err) {
+    // one clear message is more useful than 22 repeated errors
+    console.error('\nThe tests cannot use the database from .env: ' + (err.code || err.message));
+    console.error('Check DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME and DB_SSL in .env.');
+    console.error('If the tables are missing, run: npm run setup-db\n');
+    process.exit(1);
+  }
   server = app.listen(0);
   base = `http://127.0.0.1:${server.address().port}`;
 });
 
 after(async () => {
-  await db.query('DELETE FROM users WHERE email LIKE ?', [TEST_EMAIL]);
-  await new Promise((resolve) => server.close(resolve));
+  try {
+    await db.query('DELETE FROM users WHERE email LIKE ?', [TEST_EMAIL]);
+  } catch { /* nothing to clean up if the database is unreachable */ }
+  if (server) await new Promise((resolve) => server.close(resolve));
   await db.end();
 });
 
@@ -66,6 +76,12 @@ test('health check says the database is connected', async () => {
   const r = await call('GET', '/api/health');
   assert.equal(r.status, 200);
   assert.equal(r.data.status, 'ok');
+});
+
+test('the host health check answers without needing the database', async () => {
+  const res = await fetch(base + '/healthz');
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), 'ok');
 });
 
 test('security headers are set', async () => {
@@ -220,6 +236,33 @@ test('search filters by name and ignores capital letters', async () => {
   assert.deepEqual(hit.data.map((p) => p.name), ['Brown Sugar']);
   const none = await call('GET', '/api/products?search=zzz', { token });
   assert.deepEqual(none.data, []);
+});
+
+test('product names are unique for one owner, ignoring capital letters', async () => {
+  const { token } = await newUser('case');
+  await addProduct(token, 'Sugar', 30);
+  const dup = await call('POST', '/api/products', { token, body: { name: 'sugar', quantity: 1 } });
+  assert.equal(dup.status, 409);
+
+  const riceId = await addProduct(token, 'Rice', 30);
+  const rename = await call('PUT', `/api/products/${riceId}`, { token, body: { name: 'SUGAR', quantity: 30, low_stock_level: 20 } });
+  assert.equal(rename.status, 409);
+  const keep = await call('PUT', `/api/products/${riceId}`, { token, body: { name: 'rice', quantity: 30, low_stock_level: 20 } });
+  assert.equal(keep.status, 200);
+
+  // another owner may use the same name
+  const other = await newUser('case2');
+  assert.equal((await call('POST', '/api/products', { token: other.token, body: { name: 'sugar', quantity: 1 } })).status, 201);
+});
+
+test('products are listed alphabetically, ignoring capital letters', async () => {
+  const { token } = await newUser('sort');
+  await addProduct(token, 'banana', 30);
+  await addProduct(token, 'Zebra cake', 30);
+  await addProduct(token, 'Apple', 30);
+  await addProduct(token, 'cherry', 30);
+  const list = await call('GET', '/api/products', { token });
+  assert.deepEqual(list.data.map((p) => p.name), ['Apple', 'banana', 'cherry', 'Zebra cake']);
 });
 
 test('users cannot see or change each other\'s data', async () => {

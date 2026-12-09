@@ -28,6 +28,9 @@ app.use(cors({ origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split('
 app.use(express.json({ limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// the hosting service calls this every few seconds, so it must not touch the database
+app.get('/healthz', (req, res) => res.type('text').send('ok'));
+
 app.use('/api', apiLimiter);
 app.use('/api/login', loginLimiter);
 app.use('/api/register', registerLimiter);
