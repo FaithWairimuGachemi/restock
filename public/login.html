@@ -3,60 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login | Restock</title>
+  <title>Log in | Restock</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header id="nav"></header>
+<body class="auth">
+  <div class="auth-wrap">
+    <section class="auth-art">
+      <a class="logo" href="index.html">
+        <span class="logo-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></span>
+        Restock
+      </a>
 
-  <main class="container">
-    <div class="card">
-      <div class="tabs">
-        <button type="button" class="tab active" id="tab-login">Login</button>
-        <button type="button" class="tab" id="tab-register">Register</button>
+      <div class="copy">
+        <h1>Know what is running low before your customers do.</h1>
+        <p>Your stock book, without the book. Count once, record the day's sales in seconds, and let Restock watch the shelf.</p>
+        <ul class="auth-points">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Store orders paid with M-PESA, ready to pack</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>An alert when an item drops below your level</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>A sales report that shows your best sellers</li>
+        </ul>
+
+        <div class="mini-stock" aria-hidden="true">
+          <div class="row"><span>Samsung 43" TV</span><div class="meter"><span style="width:82%"></span></div><span class="tag">In stock</span></div>
+          <div class="row"><span>Hisense 55" TV</span><div class="meter low"><span style="width:24%"></span></div><span class="tag">Low</span></div>
+          <div class="row"><span>Oraimo FreePods 4</span><div class="meter"><span style="width:64%"></span></div><span class="tag">In stock</span></div>
+        </div>
       </div>
 
-      <div id="message" class="notice" role="status" hidden></div>
+      <p class="foot">Restock, 2026</p>
+    </section>
 
-      <form id="login-form" novalidate>
-        <div class="field">
-          <label for="login-email">Email</label>
-          <input type="email" id="login-email" autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="login-password">Password</label>
-          <input type="password" id="login-password" autocomplete="current-password">
-        </div>
-        <label class="show-pass"><input type="checkbox" class="show-toggle"> Show password</label>
-        <button type="submit" class="btn">Log in</button>
-      </form>
+    <section class="auth-form">
+      <div class="auth-card">
+        <h2>Staff login</h2>
+        <p id="login-lead">Log in to run the Restock store: stock, orders and alerts.</p>
 
-      <form id="register-form" novalidate hidden>
-        <div class="field">
-          <label for="reg-username">Username</label>
-          <input type="text" id="reg-username" autocomplete="username">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" id="tab-login">Log in</button>
+          <button type="button" class="tab" id="tab-register">Create account</button>
         </div>
-        <div class="field">
-          <label for="reg-email">Email</label>
-          <input type="email" id="reg-email" autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="reg-password">Password (at least 8 characters)</label>
-          <input type="password" id="reg-password" autocomplete="new-password">
-        </div>
-        <div class="field">
-          <label for="reg-confirm">Confirm password</label>
-          <input type="password" id="reg-confirm" autocomplete="new-password">
-        </div>
-        <label class="show-pass"><input type="checkbox" class="show-toggle"> Show passwords</label>
-        <button type="submit" class="btn">Create account</button>
-      </form>
-    </div>
-  </main>
+
+        <div id="message" class="notice" role="status" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" autocomplete="current-password">
+          </div>
+          <label class="check show-pass"><input type="checkbox" class="show-toggle"> Show password</label>
+          <button type="submit" class="btn">Log in</button>
+        </form>
+
+        <form id="register-form" novalidate hidden>
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" autocomplete="username" maxlength="50">
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" autocomplete="email" maxlength="100" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="reg-password">Password (at least 8 characters)</label>
+            <input type="password" id="reg-password" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="reg-confirm">Confirm password</label>
+            <input type="password" id="reg-confirm" autocomplete="new-password">
+          </div>
+          <label class="check show-pass"><input type="checkbox" class="show-toggle"> Show passwords</label>
+          <button type="submit" class="btn">Create account</button>
+        </form>
+
+        <a class="back-home" href="/">&larr; Back to the store</a>
+      </div>
+    </section>
+  </div>
 
   <script src="js/api.js"></script>
-  <script src="js/nav.js"></script>
   <script src="js/login.js"></script>
 </body>
 </html>

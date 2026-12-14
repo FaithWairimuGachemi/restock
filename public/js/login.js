@@ -114,3 +114,16 @@ registerForm.addEventListener('submit', async (e) => {
     setBusy(registerForm, false);
   }
 });
+
+// restock.co.ke is one store: when new accounts are closed, only the login form shows
+fetch('/api/store')
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    if (!d || d.signup_open) return;
+    tabRegister.hidden = true;
+    registerForm.hidden = true;
+    document.querySelector('.tabs').hidden = true;
+    showTab('login');
+  })
+  .catch(() => {});
+

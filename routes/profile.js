@@ -1,16 +1,18 @@
 const express = require('express');
 const db = require('../config/db');
 const auth = require('../middleware/auth');
+const { ensureShopSlug } = require('../services/shop');
 
 const router = express.Router();
 router.use(auth);
 
 router.get('/', async (req, res) => {
   const [rows] = await db.query(
-    'SELECT id, username, email, created_at FROM users WHERE id = ?',
+    'SELECT id, username, email, shop_slug, created_at FROM users WHERE id = ?',
     [req.user.id]
   );
   if (!rows[0]) return res.status(404).json({ error: 'User not found.' });
+  if (!rows[0].shop_slug) rows[0].shop_slug = await ensureShopSlug(db, req.user.id);
   res.json(rows[0]);
 });
 

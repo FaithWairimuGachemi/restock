@@ -12,10 +12,15 @@ function showMessage(text, ok) {
 }
 
 function showView() {
+  const since = new Date(profile.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   document.getElementById('view-username').textContent = profile.username;
   document.getElementById('view-email').textContent = profile.email;
-  document.getElementById('view-since').textContent =
-    new Date(profile.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  document.getElementById('view-since').textContent = since;
+  // the coloured card at the side
+  document.getElementById('pc-avatar').textContent = profile.username.charAt(0).toUpperCase();
+  document.getElementById('pc-name').textContent = profile.username;
+  document.getElementById('pc-email').textContent = profile.email;
+  document.getElementById('pc-since').textContent = 'Member since ' + since;
   view.hidden = false;
   form.hidden = true;
 }
@@ -52,7 +57,7 @@ form.addEventListener('submit', async (e) => {
     profile.username = username;
     profile.email = email.toLowerCase();
     API.setSession(API.token(), { ...API.user(), username: profile.username, email: profile.email });
-    if (window.setNavUser) window.setNavUser(profile.username);
+    if (window.setNavUser) window.setNavUser(profile.username, profile.email);
     showView();
     showMessage('Profile updated.', true);
   } catch (err) {

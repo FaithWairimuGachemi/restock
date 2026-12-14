@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your order | Restock</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Restock">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="store">
+  <header class="store-bar">
+    <div class="store-bar-inner">
+      <a class="logo" id="shop-home" href="/">
+        <span class="logo-mark" id="shop-initial">S</span>
+        <span id="shop-name">Your order</span>
+      </a>
+      <span class="spacer"></span>
+      <a class="btn btn-outline btn-small" id="back-shop" href="/">Back to the shop</a>
+    </div>
+  </header>
+
+  <main class="store-main">
+    <div class="container order-wrap">
+      <div class="state" id="state">Loading your order...</div>
+
+      <div class="order-grid" id="order" hidden>
+        <section class="panel order-status">
+          <p class="eyebrow" id="order-code">Order</p>
+          <h1 id="status-title">Your order</h1>
+          <p class="muted" id="status-text"></p>
+
+          <ol class="timeline" id="timeline">
+            <li data-step="paid"><span class="dot"></span><b>Paid</b><small>M-PESA confirmed</small></li>
+            <li data-step="packed"><span class="dot"></span><b>Packed</b><small>Ready to go</small></li>
+            <li data-step="dispatched"><span class="dot"></span><b>On the way</b><small>Coming to you</small></li>
+            <li data-step="delivered"><span class="dot"></span><b>Delivered</b><small>Enjoy</small></li>
+          </ol>
+
+          <!-- shown while the order waits for payment -->
+          <div id="pay-box" hidden>
+            <div class="wait-phone" id="wait-mpesa" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <div>
+                <b>Check your phone</b>
+                <p>Enter your M-PESA PIN on the prompt we sent to <span id="wait-phone"></span>. This page updates by itself.</p>
+                <p class="sandbox-note" id="sandbox-note" hidden></p>
+              </div>
+            </div>
+
+            <!-- the last prompt failed or was missed: say why and send it again -->
+            <form class="resend" id="resend" hidden novalidate>
+              <b>The payment did not go through</b>
+              <p id="resend-why"></p>
+              <div class="resend-row">
+                <label class="sr-only" for="resend-phone">Pay from another number (optional)</label>
+                <input type="tel" id="resend-phone" inputmode="tel" maxlength="13" placeholder="Another number (optional)">
+                <button type="submit" class="btn" id="resend-btn">Send the prompt again</button>
+              </div>
+              <div class="notice" id="resend-error" hidden></div>
+              <button type="button" class="link-btn" id="resend-cancel">Cancel this order</button>
+            </form>
+
+            <form class="pin-prompt" id="pin-prompt" hidden novalidate>
+              <p class="pp-label">Practice M-PESA prompt</p>
+              <p class="pp-text">Pay <b id="pp-amount">KSh 0</b> to <b id="pp-shop">the shop</b>?<br>Account <span id="pp-code"></span></p>
+              <label class="sr-only" for="pp-pin">PIN</label>
+              <input type="password" id="pp-pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Enter any 4 numbers">
+              <div class="notice" id="pp-error" hidden></div>
+              <div class="pp-buttons">
+                <button type="button" class="btn btn-outline" id="pp-cancel">Cancel order</button>
+                <button type="submit" class="btn" id="pp-send">Pay</button>
+              </div>
+              <p class="pp-note">This shop is in practice mode, so no money moves.</p>
+            </form>
+
+            <p class="hold" id="hold"></p>
+          </div>
+
+          <div class="order-actions" id="actions"></div>
+
+          <!-- after paying: keep this order in an account -->
+          <div class="save-order" id="save-order" hidden>
+            <div><b id="so-title">Keep this order in an account</b><p id="so-text">Create a Restock account and this order moves into it. Track it from any phone, and checkout fills in your details next time.</p></div>
+            <a class="btn" id="so-link" href="/signin?tab=up&amp;next=/account">Create account</a>
+          </div>
+        </section>
+
+        <section class="panel receipt" id="receipt">
+          <div class="panel-head">
+            <h2>Receipt</h2>
+            <button type="button" class="link-btn" id="print">Print</button>
+          </div>
+          <div id="lines"></div>
+          <div class="cart-total"><span>Total</span><b id="total">KSh 0</b></div>
+          <dl class="receipt-facts">
+            <div><dt>M-PESA receipt</dt><dd id="r-receipt">Not paid yet</dd></div>
+            <div><dt>Name</dt><dd id="r-name"></dd></div>
+            <div><dt>Phone</dt><dd id="r-phone"></dd></div>
+            <div><dt>Deliver to</dt><dd id="r-note"></dd></div>
+            <div><dt>Ordered</dt><dd id="r-time"></dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/order.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders | Restock</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+  <aside id="nav"></aside>
+
+  <div class="shell">
+    <header id="topbar"></header>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Online shop</p>
+          <h1>Orders</h1>
+          <p class="muted">Paid orders from your shop. Pack them, send them, and mark them delivered.</p>
+        </div>
+        <a class="btn btn-outline" id="open-shop" href="#" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+          Open my shop
+        </a>
+      </div>
+
+      <div id="banner" class="notice" role="status" hidden></div>
+
+      <div class="cards">
+        <div class="money-card c-brand">
+          <div class="mc-top"><span class="mc-label">To pack</span></div>
+          <span class="mc-num" id="c-pack">0</span>
+          <span class="mc-foot">Paid and waiting for you</span>
+        </div>
+        <div class="money-card c-ink">
+          <div class="mc-top"><span class="mc-label">On the way</span></div>
+          <span class="mc-num" id="c-way">0</span>
+          <span class="mc-foot">Packed or sent out</span>
+        </div>
+        <div class="money-card c-amber">
+          <div class="mc-top"><span class="mc-label">Waiting for M-PESA</span></div>
+          <span class="mc-num" id="c-wait">0</span>
+          <span class="mc-foot">Stock held for 15 minutes</span>
+        </div>
+        <div class="money-card c-brand">
+          <div class="mc-top"><span class="mc-label">Paid today</span></div>
+          <span class="mc-num" id="c-today">KSh 0</span>
+          <span class="mc-foot">From the online shop</span>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="segmented" id="views" role="radiogroup" aria-label="Which orders">
+            <button type="button" role="radio" data-view="active" aria-checked="true">To do</button>
+            <button type="button" role="radio" data-view="waiting" aria-checked="false">Waiting payment</button>
+            <button type="button" role="radio" data-view="done" aria-checked="false">Done</button>
+            <button type="button" role="radio" data-view="all" aria-checked="false">All</button>
+          </div>
+          <span class="muted" id="updated"></span>
+        </div>
+        <div class="state" id="state">Loading orders...</div>
+        <div class="order-list" id="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

@@ -5,56 +5,104 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sales report | Restock</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header id="nav"></header>
+<body class="app">
+  <aside id="nav"></aside>
 
-  <main class="container">
-    <div class="report-head">
-      <div>
-        <h1>Sales report</h1>
-        <p class="muted" id="summary">Loading...</p>
+  <div class="shell">
+    <header id="topbar"></header>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Reports</p>
+          <h1>Sales report</h1>
+          <p class="muted" id="summary">Loading...</p>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="Period" id="period">
+          <button type="button" role="radio" aria-checked="true" data-days="7">7 days</button>
+          <button type="button" role="radio" aria-checked="false" data-days="30">30 days</button>
+          <button type="button" role="radio" aria-checked="false" data-days="90">90 days</button>
+        </div>
       </div>
-      <div class="field period-field">
-        <label for="period">Period</label>
-        <select id="period">
-          <option value="7">Last 7 days</option>
-          <option value="30">Last 30 days</option>
-          <option value="90">Last 90 days</option>
-        </select>
+
+      <div class="cards" id="report-cards" hidden>
+        <div class="money-card c-brand">
+          <div class="mc-top">
+            <span class="mc-label">Units sold</span>
+            <span class="mc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17M16 7h6v6"/></svg></span>
+          </div>
+          <span class="mc-num" id="r-total">0</span>
+          <span class="mc-foot" id="r-total-foot">in the last 7 days</span>
+        </div>
+        <div class="money-card c-ink">
+          <div class="mc-top">
+            <span class="mc-label">Best seller</span>
+            <span class="mc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z"/></svg></span>
+          </div>
+          <span class="mc-name" id="r-best">-</span>
+          <span class="mc-foot" id="r-best-foot">No sales yet</span>
+        </div>
+        <div class="money-card c-amber">
+          <div class="mc-top">
+            <span class="mc-label">Average per day</span>
+            <span class="mc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11M10 21V4M16 21v-7M2 21h20"/></svg></span>
+          </div>
+          <span class="mc-num" id="r-avg">0</span>
+          <span class="mc-foot">units across all products</span>
+        </div>
+        <div class="money-card c-red">
+          <div class="mc-top">
+            <span class="mc-label">Did not sell</span>
+            <span class="mc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></span>
+          </div>
+          <span class="mc-num" id="r-unsold">0</span>
+          <span class="mc-foot">products with no sales</span>
+        </div>
       </div>
-    </div>
 
-    <div id="state" class="state" role="status" hidden></div>
+      <div id="state" class="panel state" role="status" hidden></div>
 
-    <div class="table-wrap" id="table-wrap" hidden>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Product</th>
-            <th>Units sold</th>
-            <th>Days with sales</th>
-            <th>In stock now</th>
-            <th>Stock lasts (estimate)</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
+      <section class="panel report-panel" id="table-wrap" hidden>
+        <div class="panel-head">
+          <h2>Best sellers</h2>
+          <span class="muted">Ranked by units sold</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>Units sold</th>
+                <th>Days with sales</th>
+                <th>In stock now</th>
+                <th>Stock lasts (estimate)</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
 
-    <section class="alerts-box" id="unsold-box" hidden>
-      <h2 id="unsold-title">No sales in this period</h2>
-      <p class="muted">These products did not sell. You may not need to restock them soon.</p>
-      <div id="unsold-list" class="chips"></div>
-    </section>
+      <section class="panel" id="unsold-box" hidden>
+        <div class="panel-head">
+          <h2 id="unsold-title">No sales in this period</h2>
+        </div>
+        <p class="muted">These products did not sell. You may not need to restock them soon.</p>
+        <div id="unsold-list" class="chips"></div>
+      </section>
 
-    <p class="muted note" id="note" hidden>
-      The estimate divides the stock you have now by the average units sold per day in this period.
-      It is a guide, not a promise.
-    </p>
-  </main>
+      <p class="muted note" id="note" hidden>
+        The estimate divides the stock you have now by the average units sold per day in this period.
+        It is a guide, not a promise.
+      </p>
+    </main>
+  </div>
 
   <script src="js/api.js"></script>
   <script src="js/nav.js"></script>

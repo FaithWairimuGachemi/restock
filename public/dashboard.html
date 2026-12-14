@@ -5,73 +5,231 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard | Restock</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header id="nav"></header>
+<body class="app">
+  <aside id="nav"></aside>
 
-  <main class="container">
-    <div id="banner" class="notice" role="status" hidden></div>
+  <div class="shell">
+    <header id="topbar"></header>
 
-    <div class="stats">
-      <div class="stat"><span class="stat-number" id="stat-total">0</span><span class="stat-label">Products</span></div>
-      <div class="stat"><span class="stat-number" id="stat-low">0</span><span class="stat-label">Low stock</span></div>
-      <div class="stat"><span class="stat-number" id="stat-out">0</span><span class="stat-label">Out of stock</span></div>
-    </div>
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow" id="today">Dashboard</p>
+          <h1 id="greeting">Your stock</h1>
+          <p class="muted">Here is how your shelves look right now.</p>
+        </div>
+        <button type="button" class="btn" id="add-button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add product
+        </button>
+      </div>
 
-    <div class="toolbar">
-      <input type="search" id="search" placeholder="Search products..." aria-label="Search products">
-      <label class="check"><input type="checkbox" id="low-only"> Low stock only</label>
-      <button type="button" class="btn" id="add-button">Add product</button>
-    </div>
+      <div id="banner" class="notice" role="status" hidden></div>
 
-    <section class="alerts-box" id="alerts">
-      <h2 id="alerts-title">Low stock alerts</h2>
-      <div id="alerts-list"></div>
-    </section>
+      <div class="cards">
+        <div class="money-card c-brand">
+          <div class="mc-top">
+            <span class="mc-label">Products</span>
+            <span class="mc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></span>
+          </div>
+          <span class="mc-num" id="stat-total">0</span>
+          <span class="mc-foot" id="stat-units">0 units on the shelf</span>
+        </div>
+        <div class="money-card c-amber">
+          <div class="mc-top">
+            <span class="mc-label">Low stock</span>
+            <span class="mc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span>
+          </div>
+          <span class="mc-num" id="stat-low">0</span>
+          <span class="mc-foot">Below their alert level</span>
+        </div>
+        <div class="money-card c-red">
+          <div class="mc-top">
+            <span class="mc-label">Out of stock</span>
+            <span class="mc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+          </div>
+          <span class="mc-num" id="stat-out">0</span>
+          <span class="mc-foot">Restock these first</span>
+        </div>
+        <div class="money-card c-ink">
+          <div class="mc-top">
+            <span class="mc-label">Sold in 7 days</span>
+            <span class="mc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17M16 7h6v6"/></svg></span>
+          </div>
+          <span class="mc-num" id="stat-sold">0</span>
+          <a class="mc-foot" href="report.html">See the sales report</a>
+        </div>
+      </div>
 
-    <div id="state" class="state">Loading your products...</div>
+      <section class="panel health">
+        <div class="panel-head">
+          <h2>Stock health</h2>
+          <span class="muted" id="health-text">Loading...</span>
+        </div>
+        <div class="health-bar" id="health-bar" aria-hidden="true">
+          <span class="ok"></span><span class="low"></span><span class="out"></span>
+        </div>
+        <div class="legend">
+          <span><i class="ok"></i><b id="h-ok">0</b> in stock</span>
+          <span><i class="low"></i><b id="h-low">0</b> low</span>
+          <span><i class="out"></i><b id="h-out">0</b> out of stock</span>
+        </div>
+      </section>
 
-    <div class="table-wrap" id="table-wrap" hidden>
-      <table>
-        <thead>
-          <tr>
-            <th>Product</th>
-            <th>Quantity</th>
-            <th>Alert at</th>
-            <th>Status</th>
-            <th>Sold today</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-  </main>
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Products</h2>
+            <div class="toolbar">
+              <input type="search" id="search" placeholder="Search products..." aria-label="Search products">
+              <label class="chip-toggle"><input type="checkbox" id="low-only"> Low stock only</label>
+            </div>
+          </div>
+
+          <div id="state" class="state">Loading your products...</div>
+
+          <div class="table-wrap" id="table-wrap" hidden>
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Sold today</th>
+                  <th><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="side-col">
+          <section class="panel shop-panel" id="shop-panel">
+            <div class="panel-head">
+              <h2>Your online shop</h2>
+              <a class="link-btn" href="orders.html" id="orders-link">Orders</a>
+            </div>
+            <p class="muted">Customers buy here and pay with <span class="nowrap">M-PESA</span>. Only products with a price show.</p>
+            <div class="shop-link">
+              <input type="text" id="shop-url" readonly aria-label="Your shop link">
+              <button type="button" class="btn btn-small" id="copy-shop">Copy</button>
+            </div>
+            <div class="shop-stats">
+              <a href="orders.html"><b id="s-pack">0</b><span>to pack</span></a>
+              <a href="orders.html"><b id="s-today">KSh 0</b><span>paid today</span></a>
+              <a href="#" id="s-live"><b id="s-count">0</b><span>in the shop</span></a>
+            </div>
+          </section>
+
+          <section class="panel" id="waiting-panel" hidden>
+            <div class="panel-head">
+              <h2>Waiting for restock</h2>
+              <span class="muted" id="waiting-count"></span>
+            </div>
+            <p class="muted small-note">Customers who asked to be told when a sold-out product is back. Call or text them, then tick them off.</p>
+            <ul class="waiting-list" id="waiting-list"></ul>
+          </section>
+
+          <section class="panel" id="alerts">
+            <div class="panel-head">
+              <h2 id="alerts-title">Low stock alerts</h2>
+            </div>
+            <div id="alerts-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Top sellers</h2>
+              <span class="muted">Last 7 days</span>
+            </div>
+            <ol class="top-list" id="top-list"></ol>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <!-- add and edit product -->
   <div class="modal-overlay" id="product-modal" hidden>
-    <form class="modal" id="product-form" role="dialog" aria-modal="true" aria-labelledby="product-title" novalidate>
+    <form class="modal modal-wide" id="product-form" role="dialog" aria-modal="true" aria-labelledby="product-title" novalidate>
       <div class="modal-head">
         <h2 id="product-title">Add product</h2>
         <button type="button" class="close" id="product-close" aria-label="Close">&times;</button>
       </div>
       <div class="field">
-        <label for="p-name">Name</label>
-        <input type="text" id="p-name" maxlength="100">
+        <label for="p-name">Product name</label>
+        <input type="text" id="p-name" maxlength="150" placeholder="e.g. Samsung 43&quot; Crystal UHD 4K Smart TV">
       </div>
       <div class="field">
-        <label for="p-quantity">Quantity in stock</label>
-        <input type="number" id="p-quantity" min="0" step="1">
+        <label for="p-price">Price in the store (KSh)</label>
+        <input type="number" id="p-price" min="0" step="1" placeholder="0 keeps it out of the shop">
       </div>
-      <div class="field">
-        <label for="p-level">Alert me when below</label>
-        <input type="number" id="p-level" min="0" step="1">
+      <div class="two">
+        <div class="field">
+          <label for="p-quantity">Quantity in stock</label>
+          <input type="number" id="p-quantity" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="p-level">Alert me below</label>
+          <input type="number" id="p-level" min="0" step="1">
+        </div>
       </div>
+      <details class="store-fields" id="store-fields">
+        <summary>Store details: photo, aisle, brand, offer, specs</summary>
+        <div class="photo-row">
+          <div class="photo-preview" id="p-photo-preview"><span>No photo</span></div>
+          <div>
+            <label class="btn btn-outline btn-small" for="p-photo">Choose photo</label>
+            <input type="file" id="p-photo" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            <p class="muted small">JPG, PNG or WEBP up to 3 MB. A square photo on a white background looks best.</p>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="p-category">Aisle</label>
+            <select id="p-category">
+              <option value="">Not in an aisle</option>
+              <option value="tvs">TVs</option>
+              <option value="phones">Phones &amp; Tablets</option>
+              <option value="laptops">Laptops</option>
+              <option value="audio">Audio &amp; Woofers</option>
+              <option value="accessories">Phone Stands &amp; Accessories</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-brand">Brand</label>
+            <input type="text" id="p-brand" maxlength="40" placeholder="e.g. Samsung">
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="p-old">Old price (KSh)</label>
+            <input type="number" id="p-old" min="0" step="1" placeholder="Shown crossed out">
+          </div>
+          <div class="field">
+            <label for="p-sale">Flash sale ends</label>
+            <input type="datetime-local" id="p-sale">
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-desc">Description</label>
+          <textarea id="p-desc" rows="3" maxlength="1000" placeholder="What it is good for, in a sentence or two"></textarea>
+        </div>
+        <div class="field">
+          <label for="p-specs">Specifications <span class="muted">(one per line, like Screen: 43 inch)</span></label>
+          <textarea id="p-specs" rows="4" placeholder="Screen: 43 inch Full HD&#10;Warranty: 2 years"></textarea>
+        </div>
+      </details>
       <div id="product-error" class="notice" hidden></div>
       <div class="button-row">
-        <button type="submit" class="btn" id="product-save">Save</button>
         <button type="button" class="btn btn-outline" id="product-cancel">Cancel</button>
+        <button type="submit" class="btn" id="product-save">Save product</button>
       </div>
     </form>
   </div>
@@ -79,13 +237,14 @@
   <!-- delete confirmation -->
   <div class="modal-overlay" id="delete-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+      <div class="danger-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></div>
       <div class="modal-head">
         <h2 id="delete-title">Delete product?</h2>
       </div>
       <p>Its sales history and alerts will be deleted too. This cannot be undone.</p>
       <div class="button-row">
-        <button type="button" class="btn btn-danger" id="delete-confirm">Delete</button>
         <button type="button" class="btn btn-outline" id="delete-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="delete-confirm">Delete</button>
       </div>
     </div>
   </div>

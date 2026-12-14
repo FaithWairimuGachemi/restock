@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
+const { ensureShopSlug } = require('../services/shop');
 
 const router = express.Router();
 
@@ -23,6 +24,7 @@ router.post('/register', async (req, res) => {
       'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)',
       [username.trim(), email.trim().toLowerCase(), hash]
     );
+    await ensureShopSlug(db, result.insertId);
     res.status(201).json({ id: result.insertId, message: 'Account created.' });
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY')
