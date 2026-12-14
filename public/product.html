@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product | Restock</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Restock">
+  <meta name="description" content="Electronics with live stock. Pay with M-PESA.">
+  <!-- link preview on WhatsApp, Facebook and X; the server puts the product in (see server.js) -->
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Restock">
+  <meta property="og:title" content="A product at Restock">
+  <meta property="og:description" content="Electronics with live stock. Pay with M-PESA.">
+  <meta property="og:url" content="https://restock.co.ke/">
+  <meta property="og:image" content="https://restock.co.ke/img/og-home.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap" id="main">
+    <nav class="crumbs" id="crumbs" aria-label="You are here"></nav>
+    <div class="empty-state panel" id="missing" hidden style="margin-top:14px"><h3>We could not find that product</h3><p><a class="btn" href="/">Back to the store</a></p></div>
+    <div id="product"></div>
+    <section class="section panel" id="similar-wrap" hidden>
+      <div class="sec-head"><h2>You may also like</h2><a class="more" id="similar-more" href="/">See all <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a></div>
+      <div class="row-scroll" id="similar"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/store-common.js"></script>
+  <script src="/js/store-product.js"></script>
+</body>
+</html>

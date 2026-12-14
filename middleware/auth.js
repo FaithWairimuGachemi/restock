@@ -8,6 +8,8 @@ module.exports = function auth(req, res, next) {
 
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
+    // shopper tokens are signed with another key, but never let one through here
+    if (payload.kind === 'customer') throw new Error('not a staff token');
     req.user = { id: payload.id };
     next();
   } catch {

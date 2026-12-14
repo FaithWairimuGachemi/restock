@@ -1,6 +1,9 @@
 API.requireLogin();
 
-const period = document.getElementById('period');
+// the period buttons work like a select: period.value is 7, 30 or 90
+const periodGroup = document.getElementById('period');
+const period = { value: '7' };
+const cards = document.getElementById('report-cards');
 const summary = document.getElementById('summary');
 const state = document.getElementById('state');
 const tableWrap = document.getElementById('table-wrap');
@@ -25,12 +28,25 @@ function cell(label) {
 
 // how long the current stock lasts at the average selling rate
 function stockLasts(p, days) {
-  if (p.in_stock === 0) return 'Out of stock';
+  if (p.in_stock === 0) return { text: 'Out of stock', level: 'now' };
   const perDay = p.units_sold / days;
   const left = Math.floor(p.in_stock / perDay);
-  if (left < 1) return 'Less than a day';
-  if (left > 365) return 'More than a year';
-  return 'About ' + left + (left === 1 ? ' day' : ' days');
+  if (left < 1) return { text: 'Less than a day', level: 'now' };
+  if (left > 365) return { text: 'More than a year', level: '' };
+  return { text: 'About ' + left + (left === 1 ? ' day' : ' days'), level: left <= 3 ? 'now' : left <= 7 ? 'soon' : '' };
+}
+
+function renderCards(data, sold, unsold) {
+  cards.hidden = false;
+  document.getElementById('r-total').textContent = data.total_units;
+  document.getElementById('r-total-foot').textContent = 'in the last ' + data.days + ' days';
+  document.getElementById('r-best').textContent = sold.length ? sold[0].name : '-';
+  document.getElementById('r-best-foot').textContent = sold.length
+    ? sold[0].units_sold + (sold[0].units_sold === 1 ? ' unit sold' : ' units sold')
+    : 'No sales yet';
+  const avg = data.total_units / data.days;
+  document.getElementById('r-avg').textContent = avg >= 10 ? Math.round(avg) : Math.round(avg * 10) / 10;
+  document.getElementById('r-unsold').textContent = unsold.length;
 }
 
 function showState(lines, button) {
@@ -51,6 +67,7 @@ function render(data) {
 
   if (data.products.length === 0) {
     summary.textContent = 'No products yet.';
+    cards.hidden = true;
     tableWrap.hidden = true;
     unsoldBox.hidden = true;
     note.hidden = true;
@@ -62,16 +79,20 @@ function render(data) {
 
   summary.textContent = data.total_units + (data.total_units === 1 ? ' unit' : ' units') +
     ' sold in the last ' + data.days + ' days.';
+  renderCards(data, sold, unsold);
 
   sold.forEach((p, i) => {
     const tr = el('tr');
 
     const rank = cell('Rank');
-    rank.textContent = String(i + 1);
+    rank.appendChild(el('span', 'rank', String(i + 1)));
     tr.appendChild(rank);
 
     const name = cell('Product');
-    name.textContent = p.name;
+    const box = el('div', 'product-cell');
+    box.appendChild(el('span', 'thumb', p.name.charAt(0).toUpperCase()));
+    box.appendChild(el('span', 'product-name', p.name));
+    name.appendChild(box);
     tr.appendChild(name);
 
     const units = cell('Units sold');
@@ -93,7 +114,8 @@ function render(data) {
     tr.appendChild(stock);
 
     const lasts = cell('Stock lasts');
-    lasts.textContent = stockLasts(p, data.days);
+    const estimate = stockLasts(p, data.days);
+    lasts.appendChild(el('span', 'lasts ' + estimate.level, estimate.text));
     tr.appendChild(lasts);
 
     rows.appendChild(tr);
@@ -120,6 +142,7 @@ async function load() {
   try {
     render(await API.request('/reports/sales?days=' + period.value));
   } catch (err) {
+    cards.hidden = true;
     tableWrap.hidden = true;
     unsoldBox.hidden = true;
     note.hidden = true;
@@ -131,5 +154,12 @@ async function load() {
   }
 }
 
-period.addEventListener('change', load);
+periodGroup.querySelectorAll('button').forEach((button) => {
+  button.addEventListener('click', () => {
+    if (period.value === button.dataset.days) return;
+    period.value = button.dataset.days;
+    periodGroup.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b === button)));
+    load();
+  });
+});
 if (API.isLoggedIn()) load();

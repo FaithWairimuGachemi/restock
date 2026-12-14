@@ -3,57 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restock</title>
+  <title>Restock | Electronics with live stock: TVs, phones, laptops, woofers</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Restock helps small shop owners track stock and get low stock alerts.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Restock">
+  <meta name="description" content="TVs, phones, laptops, woofers and phone stands. See exactly how many are left, pay with M-PESA and track your order.">
+  <!-- link preview on WhatsApp, Facebook and X -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Restock">
+  <meta property="og:title" content="Restock: electronics with live stock">
+  <meta property="og:description" content="TVs, phones, laptops, woofers and phone stands. See exactly how many are left, pay with M-PESA and track your order.">
+  <meta property="og:url" content="https://restock.co.ke/">
+  <meta property="og:image" content="https://restock.co.ke/img/og-home.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/store.css">
 </head>
 <body>
-  <header id="nav"></header>
+  <div id="site-header"></div>
+  <main class="wrap" id="main">
+    <div class="notice" id="practice" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01"/></svg><span>Practice store: payments here are pretend and no money moves.</span></div>
 
-  <main>
-    <!-- not logged in -->
-    <section class="hero" id="hero-guest">
-      <h1>Keep track of your shop's stock</h1>
-      <p>Add your products, record what you sold at the end of the day, and Restock warns you when something is running low.</p>
-      <div class="actions">
-        <a class="btn" href="login.html#register">Create an account</a>
-        <a class="btn btn-outline" href="login.html">Log in</a>
+    <section class="hero" aria-label="Offers">
+      <nav class="panel side-menu" id="side-menu" aria-label="Shop by aisle"></nav>
+      <div class="slider" id="slider" aria-roledescription="carousel"></div>
+      <div class="hero-tiles">
+        <a class="tile tile-flash" href="/search?flash=1">
+          <div><h3>Flash sale on now</h3><p id="flash-tile-text">Big discounts while stock lasts</p></div>
+          <div><div class="big" id="flash-tile-off">Up to -30%</div><span class="go">Shop the sale <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></div>
+        </a>
+        <a class="tile tile-stock" href="/search?sort=popular">
+          <div><div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.3 7L12 12l8.7-5M12 22V12"/></svg></div>
+          <h3>Never pay for an empty shelf</h3><p>Every product shows how many are left. Sold out? Ask us to tell you when it is back.</p></div>
+          <span class="go">See best sellers <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
+        </a>
       </div>
     </section>
 
-    <!-- logged in -->
-    <section class="hero" id="hero-user" hidden>
-      <h1 id="welcome">Welcome back!</h1>
-      <p id="alert-summary">Checking your stock...</p>
-      <div class="actions">
-        <a class="btn" href="dashboard.html">Go to dashboard</a>
-        <a class="btn btn-outline" href="dashboard.html#alerts" id="view-alerts" hidden>View alerts</a>
+    <section class="section" id="flash" hidden>
+      <div class="flash-head">
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Flash Sales</h2>
+        <span class="ends">Ends in <span id="flash-clock"></span></span>
+        <a class="more" href="/search?flash=1">See all <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
       </div>
+      <div class="flash-body"><div class="row-scroll" id="flash-row"></div></div>
     </section>
 
-    <section class="container">
-      <div class="features">
-        <div class="feature">
-          <h3>Track your stock</h3>
-          <p>Add your products and quantities, then update them at the end of each day instead of writing in a notebook.</p>
-        </div>
-        <div class="feature">
-          <h3>Low stock alerts</h3>
-          <p>Set a low stock level for each item. When the quantity goes below it, you get an alert.</p>
-        </div>
-        <div class="feature">
-          <h3>Search</h3>
-          <p>Find a product by name as your list grows.</p>
-        </div>
-      </div>
+    <section class="section panel">
+      <div class="sec-head"><h2>Shop by aisle</h2></div>
+      <div class="aisles" id="aisles"></div>
+    </section>
+
+    <div id="rows"></div>
+
+    <section class="section panel">
+      <div class="sec-head"><h2>Shop by brand</h2></div>
+      <div class="brands" id="brands"></div>
+    </section>
+
+    <section class="section panel trust" aria-label="Why shop at Restock">
+      <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.3 7L12 12l8.7-5M12 22V12"/></svg></span><div><b>Live stock</b><span>The number left is the number on our shelf, updated with every sale.</span></div></div>
+      <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg></span><div><b>Pay with M-PESA</b><span>The prompt comes to your phone. Your items are held while you pay.</span></div></div>
+      <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4h14v12H1zM15 8h4l3 3v5h-7zM5.5 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18.5 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><div><b>Track your order</b><span>Paid, packed, on the way, delivered: follow every step.</span></div></div>
+      <div><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div><b>Tell me when it is back</b><span>Leave your number on a sold-out item and we let you know.</span></div></div>
     </section>
   </main>
 
-  <footer>Restock, 2026</footer>
-
-  <script src="js/api.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/home.js"></script>
+  <div id="site-footer"></div>
+  <script src="/js/store-common.js"></script>
+  <script src="/js/store-home.js"></script>
 </body>
 </html>

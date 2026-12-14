@@ -26,6 +26,36 @@ exports.registerLimiter = rateLimit({
   message: { error: 'Too many accounts created from this address. Please try again later.' },
 });
 
+// online orders hold stock while unpaid, so one address can't place many
+exports.orderLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip,
+  message: { error: 'Too many orders from this address. Please try again later.' },
+});
+
+// "send the M-PESA prompt again": each one rings a phone, so keep it low
+exports.promptLimiter = rateLimit({
+  windowMs: fifteenMinutes,
+  limit: 12,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip,
+  message: { error: 'Too many prompts sent. Please wait a few minutes.' },
+});
+
+// "forgot password" emails: a few an hour from one address
+exports.resetLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip,
+  message: { error: 'Too many reset requests. Please try again later.' },
+});
+
 // everything else under /api
 exports.apiLimiter = rateLimit({
   windowMs: fifteenMinutes,

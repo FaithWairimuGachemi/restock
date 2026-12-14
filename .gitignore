@@ -1,2 +1,5 @@
 node_modules/
 .env
+
+# product photos uploaded on the live site
+public/uploads/

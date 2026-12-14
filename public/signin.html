@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Restock</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Restock">
+  <meta name="description" content="Sign in to your Restock account: your orders, tracking and delivery details.">
+  <!-- link preview on WhatsApp, Facebook and X -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Restock">
+  <meta property="og:title" content="Restock">
+  <meta property="og:description" content="Sign in to your Restock account: your orders, tracking and delivery details.">
+  <meta property="og:url" content="https://restock.co.ke/">
+  <meta property="og:image" content="https://restock.co.ke/img/og-home.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap auth-page" id="main">
+    <section class="panel auth-box">
+      <div class="auth-tabs" role="tablist" id="auth-tabs">
+        <button type="button" role="tab" id="tab-in" class="on">Sign in</button>
+        <button type="button" role="tab" id="tab-up">Create account</button>
+      </div>
+
+      <form id="form-in" novalidate>
+        <h1>Welcome back</h1>
+        <p class="lead">Sign in to see your orders and check out faster.</p>
+        <div class="field"><label for="in-email">Email</label><input type="email" id="in-email" autocomplete="email" maxlength="120"></div>
+        <div class="field"><label for="in-password">Password</label><input type="password" id="in-password" autocomplete="current-password" maxlength="72"></div>
+        <div class="form-error" id="in-error" hidden></div>
+        <button type="submit" class="btn btn-block" id="in-go">Sign in</button>
+        <button type="button" class="text-link" id="to-forgot">Forgot your password?</button>
+      </form>
+
+      <form id="form-up" novalidate hidden>
+        <h1>Create your account</h1>
+        <p class="lead">Keep every order in one place and save where we deliver.</p>
+        <div class="field"><label for="up-name">Your name</label><input type="text" id="up-name" autocomplete="name" maxlength="80"></div>
+        <div class="field"><label for="up-email">Email</label><input type="email" id="up-email" autocomplete="email" maxlength="120"></div>
+        <div class="field"><label for="up-phone">M-PESA number <span class="muted">(optional)</span></label><input type="tel" id="up-phone" inputmode="tel" autocomplete="tel" placeholder="0712 345 678"></div>
+        <div class="field"><label for="up-password">Password <span class="muted">(at least 8 characters)</span></label><input type="password" id="up-password" autocomplete="new-password" maxlength="72"></div>
+        <div class="form-error" id="up-error" hidden></div>
+        <button type="submit" class="btn btn-block" id="up-go">Create account</button>
+        <p class="fine">Orders you already made on this phone move into your new account.</p>
+      </form>
+
+      <form id="form-forgot" novalidate hidden>
+        <h1>Forgot your password?</h1>
+        <p class="lead">Enter your email and we will send you a link to choose a new one.</p>
+        <div class="field"><label for="fg-email">Email</label><input type="email" id="fg-email" autocomplete="email" maxlength="120"></div>
+        <div class="form-error" id="fg-error" hidden></div>
+        <div class="form-ok" id="fg-ok" hidden></div>
+        <button type="submit" class="btn btn-block" id="fg-go">Send the link</button>
+        <button type="button" class="text-link" id="back-in">Back to sign in</button>
+      </form>
+
+      <form id="form-reset" novalidate hidden>
+        <h1>Choose a new password</h1>
+        <p class="lead">You will be signed in straight after.</p>
+        <div class="field"><label for="rs-password">New password <span class="muted">(at least 8 characters)</span></label><input type="password" id="rs-password" autocomplete="new-password" maxlength="72"></div>
+        <div class="field"><label for="rs-confirm">Type it again</label><input type="password" id="rs-confirm" autocomplete="new-password" maxlength="72"></div>
+        <div class="form-error" id="rs-error" hidden></div>
+        <button type="submit" class="btn btn-block" id="rs-go">Save the new password</button>
+      </form>
+    </section>
+    <aside class="auth-perks">
+      <h2>Your Restock account</h2>
+      <ul>
+        <li><b>Every order in one place</b><span>Follow it from Paid to Delivered on any phone or laptop.</span></li>
+        <li><b>Faster checkout</b><span>Your name, M-PESA number and delivery place are filled in for you.</span></li>
+        <li><b>Buy again in one tap</b><span>Put a past order back in your cart, at today's prices and stock.</span></li>
+      </ul>
+    </aside>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/store-common.js"></script>
+  <script src="/js/store-signin.js"></script>
+</body>
+</html>
